@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yutitip – Jastip Escrow Hub Bandung</title>
+<meta name="description" content="Titip gear lari, padel & fandom luar negeri dengan dana terkunci di escrow. Ambil di drop-point Bandung.">
+<meta name="theme-color" content="#0f4c45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f2f5f0;--ink:#12201d;--mut:#54635f;--brand:#0f4c45;--acc:#ff6b35;--card:#fff;--line:#d9e1db;--ok:#1f8a5b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1815;--ink:#eaf1ee;--mut:#9db0aa;--brand:#7fd1be;--acc:#ff8a5c;--card:#16241f;--line:#26382f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+header b{font-size:20px;letter-spacing:-.5px}header b i{color:var(--acc);font-style:normal}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+main{max-width:980px;margin:auto;padding:0 20px}
+section{padding:48px 0}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.02;letter-spacing:-2px;margin:0 0 16px;max-width:15em}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-1px;margin:0 0 8px}
+p.lead{color:var(--mut);max-width:38em;margin:0 0 24px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.steps{display:flex;gap:0;margin-top:32px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.steps div{flex:1;padding:14px 16px;border-right:1px solid var(--line);font-size:14px}.steps div:last-child{border:0}
+.steps b{display:block;color:var(--brand)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px;margin-bottom:16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.plans label{border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:500;cursor:pointer;margin:0;font-size:13px}
+.plans label b{display:block}
+.plans input{width:auto;margin-right:4px}
+.plans label:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-bottom:8px}.chk input{width:auto;margin-top:5px}
+.res{background:var(--brand);color:#fff}
+@media(prefers-color-scheme:dark){.res{background:#0b2b26}}
+.res h3{margin:0 0 12px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15)}
+.tot{margin-top:14px;font-size:13px;opacity:.85}.tot strong{display:block;font-size:34px;letter-spacing:-1px;opacity:1}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--ok)}
+.tag{font-size:12px;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.trust h3{margin:0 0 6px;font-size:17px}.trust p{margin:0;color:var(--mut);font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut);font-size:13px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{flex-direction:column}.steps div{border-right:0;border-bottom:1px solid var(--line)}nav a:not(:last-child){display:none}.row{grid-template-columns:1fr 1fr}.row div:last-child{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><b>Yuti<i>tip</i></b><nav><a href="#kalkulator">Kalkulator</a><a href="#slot">Slot</a><a href="#aman">Keamanan</a><a href="#bounty">Titip barang</a></nav></header>
+<main>
+<section>
+<h1>Titip gear lari, padel & fandom dari luar negeri tanpa was-was.</h1>
+<p class="lead">Dana dikunci di escrow sebelum Jastiper belanja, dan baru dilepas setelah struk asli dan video belanja terverifikasi. Ambil barang di drop-point Bandung.</p>
+<a class="btn" href="#kalkulator">Hitung tagihan titipanmu</a> <a class="btn alt" href="#slot">Lihat slot penerbangan</a>
+<div class="steps"><div><b>1. Bayar ke escrow</b>Dana terkunci</div><div><b>2. Jastiper belanja</b>Unggah struk + video</div><div><b>3. Verifikasi QC</b>Target &lt; 90 menit</div><div><b>4. Ambil di Bandung</b>Dana cair setelah kode valid</div></div>
+</section>
+
+<section id="kalkulator">
+<h2>Kalkulator escrow</h2>
+<p class="lead">Lihat rincian yang dibayar Shopper dan yang diterima Jastiper. Kurs di bawah adalah contoh demo.</p>
+<div class="grid">
+<div class="card">
+<div class="row">
+<div><label for="cur">Mata uang</label><select id="cur"></select></div>
+<div><label for="price">Harga satuan</label><input id="price" type="number" min="0" inputmode="decimal" placeholder="mis. 28000"></div>
+<div><label for="qty">Jumlah (maks 6)</label><input id="qty" type="number" min="1" max="6" value="1"></div>
+</div>
+<label>Skema biaya</label>
+<div class="plans">
+<label><input type="radio" name="plan" value="promo" checked><b>Promo 90 hari</b>Buyer 6% · Seller 0%</label>
+<label><input type="radio" name="plan" value="std"><b>Standar</b>Buyer 5% · Seller 7%</label>
+<label><input type="radio" name="plan" value="vip"><b>VIP (&gt;15 trx)</b>Buyer 5% · Seller 6%</label>
+</div>
+<label class="chk"><input type="checkbox" id="drop" checked><span>Ambil di drop-point Bandung<br><small class="tag">Diskon Rp 10.000, bebas ongkir</small></span></label>
+<label class="chk"><input type="checkbox" id="pouch" checked><span>Pakai kredit reusable pouch<br><small class="tag">Potongan Rp 5.000</small></span></label>
+</div>
+<div class="card res" aria-live="polite">
+<h3>Rincian transaksi</h3>
+<div class="li"><span>Kurs +1,5%</span><span id="rate"></span></div>
+<div class="li"><span>Harga barang</span><span id="r1">Rp 0</span></div>
+<div class="li"><span id="feeL">Fee Buyer</span><span id="r2">Rp 0</span></div>
+<div class="li"><span>Ongkir</span><span id="r3">Rp 0</span></div>
+<div class="li"><span>Diskon drop-point</span><span id="r4">Rp 0</span></div>
+<div class="li"><span>Kredit pouch</span><span id="r5">Rp 0</span></div>
+<div class="tot">Total dikunci di escrow<strong id="total">Rp 0</strong></div>
+<div class="tot">Diterima Jastiper<strong id="net" style="font-size:22px">Rp 0</strong></div>
+</div>
+</div>
+<p class="note">Ongkir kurir di luar drop-point dihitung Rp 20.000 (angka demo). Kurs final mengikuti kurs tengah BI saat transaksi.</p>
+</section>
+
+<section id="slot">
+<h2>Slot penerbangan</h2>
+<p class="lead">Setiap penerbangan punya batas nilai (US$) dan jumlah barang.</p>
+<div class="slots" id="slots"></div>
+<p class="note">Data slot adalah contoh demo.</p>
+</section>
+
+<section id="aman">
+<h2>Cara dana & data kamu dijaga</h2>
+<div class="trust">
+<div class="card"><h3>Escrow</h3><p>Dana ditahan di mitra pembayaran berlisensi dan dilepas setelah QC dan serah terima valid.</p></div>
+<div class="card"><h3>Verifikasi identitas</h3><p>Jastiper melewati cek KTP/Paspor, wajah, dan OTP sebelum membuka slot.</p></div>
+<div class="card"><h3>Privasi data</h3><p>Salinan tiket dan data identitas sensitif dihapus 14 hari setelah transaksi selesai.</p></div>
+</div>
+</section>
+
+<section id="bounty">
+<h2>Pasang permintaan barang</h2>
+<p class="lead">Tulis barang incaranmu, lalu Jastiper di negara tujuan bisa mengklaimnya.</p>
+<form class="card" id="bf" style="display:grid;gap:12px;max-width:560px">
+<div><label for="bi">Barang</label><input id="bi" required placeholder="mis. Sepatu lari Asics Novablast, size 42"></div>
+<div><label for="bc">Negara asal</label><select id="bc"><option>Jepang</option><option>Korea Selatan</option><option>Singapura</option><option>Thailand</option></select></div>
+<div><label for="bb">Budget maksimal (Rp)</label><input id="bb" type="number" min="0" placeholder="mis. 2500000"></div>
+<button class="btn" type="submit">Kirim permintaan</button>
+<div id="bl" class="note"></div>
+</form>
+<p class="note">Versi demo: permintaan disimpan di perangkatmu saja.</p>
+</section>
+</main>
+<footer>© 2026 Yutitip · Bandung · <button id="inst" class="btn alt" style="display:none;padding:6px 12px;font-size:13px">Pasang aplikasi</button></footer>
+<div id="toast" role="status"></div>
+<script>
+const R={JPY:{n:"JPY (¥ Jepang)",r:105.5},KRW:{n:"KRW (₩ Korea)",r:11.6},SGD:{n:"SGD (S$ Singapura)",r:12350},THB:{n:"THB (฿ Thailand)",r:480}};
+const P={promo:[.06,0],std:[.05,.07],vip:[.05,.06]};
+const $=id=>document.getElementById(id),rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+$("cur").innerHTML=Object.entries(R).map(([k,v])=>`<option value="${k}">${v.n} — Rp ${v.r.toLocaleString("id-ID")}</option>`).join("");
+function calc(){
+ const c=R[$("cur").value],rate=c.r*1.015,price=+$("price").value||0;
+ let q=Math.min(6,Math.max(1,Math.floor(+$("qty").value)||1));
+ const [bf,sf]=P[document.querySelector("input[name=plan]:checked").value];
+ const goods=price*q*rate,has=goods>0;
+ const fee=goods*bf,ship=has&&!$("drop").checked?20000:0;
+ const d1=has&&$("drop").checked?10000:0,d2=has&&$("pouch").checked?5000:0;
+ const total=has?Math.max(0,goods+fee+ship-d1-d2):0;
+ $("rate").textContent="Rp "+rate.toLocaleString("id-ID",{maximumFractionDigits:2});
+ $("r1").textContent=rp(goods);$("feeL").textContent=`Fee Buyer (${bf*100}%)`;$("r2").textContent=rp(fee);
+ $("r3").textContent=$("drop").checked?"Rp 0 (drop-point)":rp(ship);
+ $("r4").textContent="-"+rp(d1);$("r5").textContent="-"+rp(d2);
+ $("total").textContent=rp(total);$("net").textContent=rp(goods*(1-sf));
+}
+document.querySelectorAll("#kalkulator input,#kalkulator select").forEach(e=>e.addEventListener("input",calc));calc();
+const S=[{r:"Tokyo → Bandung",d:"24 Nov 2026",u:5,t:6,v:"US$ 1.200"},{r:"Seoul → Bandung",d:"28 Nov 2026",u:2,t:6,v:"US$ 900"},{r:"Singapura → Bandung",d:"2 Des 2026",u:6,t:6,v:"US$ 700"},{r:"Bangkok → Bandung",d:"9 Des 2026",u:1,t:5,v:"US$ 800"}];
+$("slots").innerHTML=S.map(s=>`<div class="card"><b>${s.r}</b><div class="tag">${s.d} · kuota nilai ${s.v}</div><div class="bar"><i style="width:${s.u/s.t*100}%"></i></div><div class="tag">${s.u}/${s.t} slot terisi</div><br>${s.u>=s.t?'<span class="tag">Slot penuh</span>':'<button class="btn alt" onclick="toast(\'Demo: checkout belum terhubung\')">Titip di penerbangan ini</button>'}</div>`).join("");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+function load(){try{return JSON.parse(localStorage.getItem("yt-bounty")||"[]")}catch(e){return[]}}
+function show(){const l=load();$("bl").innerHTML=l.length?"Permintaanmu:<br>"+l.map(x=>`• ${x.i.replace(/</g,"&lt;")} (${x.c}${x.b?", maks "+rp(x.b):""})`).join("<br>"):"Belum ada permintaan."}
+$("bf").addEventListener("submit",e=>{e.preventDefault();const l=load();l.push({i:$("bi").value,c:$("bc").value,b:+$("bb").value||0});try{localStorage.setItem("yt-bounty",JSON.stringify(l))}catch(x){}e.target.reset();show();toast("Permintaan tersimpan")});show();
+let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").style.display="inline-block"});
+$("inst").onclick=async()=>{if(dp){dp.prompt();dp=null;$("inst").style.display="none"}};
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
