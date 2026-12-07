@@ -1,2 +1,2 @@
 # Yutitip PWA
-Situs statis. Deploy lewat GitHub Pages (Settings > Pages > Deploy from branch > main / root).
+Deploy via GitHub Pages (Settings > Pages > main / root).
